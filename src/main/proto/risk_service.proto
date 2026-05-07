@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.ec.netby.risk.grpc";
+option java_outer_classname = "RiskServiceProto";
+
+package risk;
+
+// Risk evaluation service
+service RiskService {
+  rpc GetScore(RiskRequest) returns (ScoreResponse) {}
+  rpc GetDebts(RiskRequest) returns (DebtListResponse) {}
+}
+
+// Request message
+message RiskRequest {
+  string cedula = 1;
+  string correlation_id = 2;
+}
+
+// Score response
+message ScoreResponse {
+  string cedula = 1;
+  int32 score = 2;
+  string correlation_id = 3;
+}
+
+// Debt item
+message Debt {
+  double amount = 1;
+  double monthly_payment = 2;
+  string creditor = 3;
+}
+
+// Debt list response
+message DebtListResponse {
+  string cedula = 1;
+  repeated Debt debts = 2;
+  string correlation_id = 3;
+}
